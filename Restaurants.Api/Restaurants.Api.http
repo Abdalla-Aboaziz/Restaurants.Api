@@ -1,11 +1,11 @@
-@Restaurants.Api_HostAddress = http://localhost:5230
+@Restaurants.Api_HostAddress = https://localhost:7048
 
-GET {{Restaurants.Api_HostAddress}}/openapi/v1.json
+GET {{Restaurants.Api_HostAddress}}/swagger/index.html
 Accept: application/json
+
 
 ###
 
-GET {{Restaurants.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+GET {{Restaurants.Api_HostAddress}}/api/restaurant
 
 ###
