@@ -6,6 +6,7 @@ using Restaurants.Infrastructure.Persistence;
 using Restaurants.Infrastructure.Repository;
 using Restaurants.Infrastructure.Seeders;
 
+
 namespace Restaurants.Infrastructure.Extentions;
 
 public static class ServiceCollectionExtentions

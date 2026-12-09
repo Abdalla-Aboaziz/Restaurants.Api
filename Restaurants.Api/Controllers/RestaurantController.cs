@@ -1,6 +1,9 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using Restaurants.Application.Restaurants.Dtos;
-using Restaurants.Application.Services;
+﻿using MediatR;
+using Microsoft.AspNetCore.Mvc;
+using Restaurants.Application.Restaurants.Commands;
+using Restaurants.Application.Restaurants.Queries.GetAllRestaurants;
+using Restaurants.Application.Restaurants.Queries.GetRestaurantById;
+
 
 namespace Restaurants.Api.Controllers;
 
@@ -8,23 +11,24 @@ namespace Restaurants.Api.Controllers;
 [ApiController]
 public class RestaurantController : ControllerBase
 {
-    private readonly IRestaurantService _restaurantService;
 
-    public RestaurantController(IRestaurantService restaurantService)
+    private readonly IMediator _mediator;
+
+    public RestaurantController(IMediator mediator)
     {
-        _restaurantService = restaurantService;
+        _mediator = mediator;
     }
 
     [HttpGet]
     public async Task<IActionResult> GetAllRestaurants()
     {
-        var restaurants = await _restaurantService.GetAllRestaurantsAsync();
+        var restaurants = await _mediator.Send(new GetAllRestaurantsQuery());
         return Ok(restaurants);
     }
     [HttpGet("{id}")]
     public async Task<IActionResult> GetRestaurantById(Guid id)
     {
-        var restaurant = await _restaurantService.GetRestaurantByIdAsync(id);
+        var restaurant = await _mediator.Send(new GetRestaurantByIdQuery { Id = id });
         if (restaurant == null)
         {
             return NotFound();
@@ -33,9 +37,9 @@ public class RestaurantController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<IActionResult> CreateRestaurant([FromBody] CreateRestaurantDto dto)
+    public async Task<IActionResult> CreateRestaurant([FromBody] CreateRestaurantCommand dto)
     {
-        var id = await _restaurantService.CreateRestaurantAsync(dto);
+        var id = await _mediator.Send(dto);
         return CreatedAtAction(nameof(GetRestaurantById), new { id }, null);
     }
 }

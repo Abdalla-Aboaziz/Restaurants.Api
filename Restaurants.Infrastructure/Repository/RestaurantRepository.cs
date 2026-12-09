@@ -21,9 +21,9 @@ public class RestaurantRepository : IRestaurantRepository
         return entity.Id;
     }
 
-    public async Task<IEnumerable<Restaurant>> GetAllAsync() => await _context.Restaurants.Include(r => r.Dishes).ToListAsync();
+    public async Task<IEnumerable<Restaurant>> GetAllAsync(CancellationToken ct) => await _context.Restaurants.Include(r => r.Dishes).ToListAsync(ct);
 
-    public async Task<Restaurant?> GetByIdAsync(Guid id) => await _context.Restaurants.Include(r => r.Dishes).FirstOrDefaultAsync(r => r.Id == id);
+    public async Task<Restaurant?> GetByIdAsync(Guid id, CancellationToken cancellationToken) => await _context.Restaurants.Include(r => r.Dishes).FirstOrDefaultAsync(r => r.Id == id, cancellationToken);
 
 
 
